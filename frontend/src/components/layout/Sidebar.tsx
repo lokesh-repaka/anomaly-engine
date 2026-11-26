@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
+  Home,
   LayoutDashboard,
   CreditCard,
   AlertTriangle,
@@ -42,7 +43,8 @@ const NAV_SECTIONS: NavSection[] = [
   {
     title: 'Overview',
     items: [
-      { path: '/', label: 'Dashboard', icon: LayoutDashboard },
+      { path: '/', label: 'Overview & Blueprint', icon: Home },
+      { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { path: '/transactions', label: 'Transactions', icon: CreditCard },
       { path: '/anomalies', label: 'Anomalies', icon: AlertTriangle },
     ],

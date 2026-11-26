@@ -5,6 +5,7 @@ import { TenantProvider } from './context/TenantContext';
 import { ToastProvider } from './context/ToastContext';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopBar } from './components/layout/TopBar';
+import { LandingPage } from './components/LandingPage/LandingPage';
 
 // Pages
 import { LoginPage } from './pages/LoginPage';
@@ -69,8 +70,8 @@ function AppLayout({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // If on login page, render children without sidebar and topbar
-  if (location.pathname === '/login') {
+  // If on landing or login page, render children without sidebar and topbar
+  if (location.pathname === '/' || location.pathname === '/login') {
     return <>{children}</>;
   }
 
@@ -149,8 +150,9 @@ export default function App() {
           <ToastProvider>
             <AppLayout>
               <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/dashboard" element={<DashboardPage />} />
                 <Route path="/login" element={<LoginPage />} />
-                <Route path="/" element={<DashboardPage />} />
                 <Route path="/transactions" element={<TransactionsPage />} />
                 <Route path="/transactions/:id" element={<TransactionDetailPage />} />
                 <Route path="/anomalies" element={<AnomaliesPage />} />

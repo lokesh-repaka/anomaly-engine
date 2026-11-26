@@ -1,9 +1,11 @@
 # ─────────────────────────────────────────────────────────────
-# Documentation & Markdown Files (Exclude all except root README.md)
+# Documentation & Markdown Files (Exclude all except root README.md & architecture docs)
 # ─────────────────────────────────────────────────────────────
 *.md
 !README.md
-docs/
+!docs/architecture_detailed_diagram.html
+!docs/anomaly_engine_architecture.jpg
+
 
 # ─────────────────────────────────────────────────────────────
 # Data & Datasets (Tracked via DVC / Not committed to Git)

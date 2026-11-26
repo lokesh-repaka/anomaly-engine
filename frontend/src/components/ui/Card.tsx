@@ -3,8 +3,8 @@ import clsx from 'clsx';
 import './Card.css';
 
 interface CardProps {
-  title?: string;
-  subtitle?: string;
+  title?: ReactNode;
+  subtitle?: ReactNode;
   actions?: ReactNode;
   glass?: boolean;
   noPad?: boolean;
