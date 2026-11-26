@@ -1,0 +1,16 @@
+.venv/
+env/
+venv/
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+data/
+mlruns/
+.mlflow/
+frontend/node_modules/
+node_modules/
+tests/
+.pytest_cache/
+.coverage
