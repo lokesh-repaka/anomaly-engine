@@ -1,0 +1,83 @@
+stages:
+  export_data:
+    cmd: python3 scripts/export_training_data.py
+    deps:
+      - scripts/export_training_data.py
+    outs:
+      - data/raw/transactions.csv:
+          cache: true
+      - data/raw/anomaly_labels.csv:
+          cache: true
+
+  train_feedback:
+    cmd: python3 scripts/train_model.py
+    deps:
+      - data/raw/anomaly_labels.csv
+      - src/services/feedback_ml_service.py
+    params:
+      - params.yaml:
+          - feedback_model
+    outs:
+      - artifacts/models/supervised_feedback_v1.joblib:
+          cache: true
+
+  train_gbm:
+    cmd: python3 scripts/train_gbm.py
+    deps:
+      - data/raw/anomaly_labels.csv
+      - src/services/gbm_service.py
+      - src/ml/gbm_detector.py
+    params:
+      - params.yaml:
+          - gbm
+    outs:
+      - artifacts/models/gbm_v1.joblib:
+          cache: true
+
+  train_vae:
+    cmd: python3 scripts/train_vae.py
+    deps:
+      - data/raw/transactions.csv
+      - src/services/vae_service.py
+      - src/ml/vae_detector.py
+    params:
+      - params.yaml:
+          - vae
+    outs:
+      - artifacts/models/vae_v1.pt:
+          cache: true
+
+  train_graph:
+    cmd: python3 scripts/train_graph.py
+    deps:
+      - data/raw/transactions.csv
+      - src/services/graph_service.py
+      - src/ml/graph_detector.py
+    params:
+      - params.yaml:
+          - graph
+    outs:
+      - artifacts/models/graph_v1.pt:
+          cache: true
+
+  train_tcn:
+    cmd: python3 scripts/train_tcn.py
+    deps:
+      - data/raw/transactions.csv
+      - src/services/tcn_service.py
+      - src/ml/tcn_detector.py
+    params:
+      - params.yaml:
+          - tcn
+    outs:
+      - artifacts/models/tcn_v1.pt:
+          cache: true
+
+  evaluate_gate:
+    cmd: python3 scripts/evaluate_model_gate.py
+    deps:
+      - scripts/evaluate_model_gate.py
+      - artifacts/models/gbm_v1.joblib
+      - artifacts/models/vae_v1.pt
+      - artifacts/models/graph_v1.pt
+      - artifacts/models/tcn_v1.pt

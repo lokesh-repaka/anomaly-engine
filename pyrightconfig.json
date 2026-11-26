@@ -1,0 +1,6 @@
+{
+  "venvPath": "/Users/lokeshrepaka/Desktop/ANOMOLY",
+  "venv": ".venv",
+  "include": ["src", "tests", "migrations"],
+  "extraPaths": ["/Users/lokeshrepaka/Desktop/ANOMOLY"]
+}

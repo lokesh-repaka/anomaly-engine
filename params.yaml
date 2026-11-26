@@ -1,0 +1,52 @@
+# =====================================================================
+# ANOMOLY Platform — Central ML & Rule Hyperparameters (DVC Params)
+# =====================================================================
+
+isolation_forest:
+  contamination: 0.05
+  n_estimators: 100
+  critical_threshold: -0.20
+  high_threshold: -0.10
+
+feedback_model:
+  min_samples: 10
+  rf_n_estimators: 50
+  rf_max_depth: 5
+
+gbm:
+  variant: "xgboost"
+  n_estimators: 100
+  max_depth: 4
+  learning_rate: 0.08
+  cv_folds: 5
+  critical_threshold: 0.92
+  high_threshold: 0.80
+  medium_threshold: 0.65
+
+vae:
+  latent_dim: 8
+  epochs: 60
+  learning_rate: 0.001
+  min_samples: 30
+
+graph:
+  epochs: 30
+  learning_rate: 0.01
+  lookback_days: 7
+  min_transactions: 50
+  hidden_channels: 32
+
+tcn:
+  kernel_size: 3
+  epochs: 35
+  seq_len: 10
+  min_accounts: 5
+  learning_rate: 0.002
+  critical_threshold: 0.90
+  high_threshold: 0.75
+
+rules:
+  threshold_multiplier: 3.0
+  zscore_window_days: 30
+  frequency_window_hours: 1
+  duplicate_window_seconds: 60

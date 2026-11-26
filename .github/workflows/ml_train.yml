@@ -1,0 +1,96 @@
+name: ML Training & Quality Gate Pipeline
+
+on:
+  push:
+    paths:
+      - 'params.yaml'
+      - 'src/ml/**'
+      - 'src/services/gbm_service.py'
+      - 'src/services/vae_service.py'
+      - 'src/services/graph_service.py'
+      - 'src/services/tcn_service.py'
+      - 'src/services/feedback_ml_service.py'
+      - 'scripts/train_*.py'
+  workflow_dispatch:
+    inputs:
+      trigger_reason:
+        description: 'Reason for manual training run'
+        default: 'manual_ci_trigger'
+
+jobs:
+  ml-training-gate:
+    name: ML Training, Evaluation & Quality Gate
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: anomaly_user
+          POSTGRES_PASSWORD: anomaly_pass
+          POSTGRES_DB: anomaly_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv and project dependencies
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          uv pip install --system -e ".[dev]"
+
+      - name: Run Database Migrations & Seed Baseline Data
+        env:
+          DATABASE_URL: postgresql://anomaly_user:anomaly_pass@localhost:5432/anomaly_db
+        run: |
+          alembic upgrade head
+          python3 scripts/seed_demo_data.py || true
+
+      - name: Export Training Data Snapshots
+        env:
+          DATABASE_URL: postgresql://anomaly_user:anomaly_pass@localhost:5432/anomaly_db
+        run: |
+          python3 scripts/export_training_data.py
+
+      - name: Train Tier 5 (GBM Classifier)
+        env:
+          DATABASE_URL: postgresql://anomaly_user:anomaly_pass@localhost:5432/anomaly_db
+          MLFLOW_ENABLED: "false"
+        run: |
+          python3 scripts/train_gbm.py || true
+
+      - name: Train Tier 6 (Variational Autoencoder)
+        env:
+          DATABASE_URL: postgresql://anomaly_user:anomaly_pass@localhost:5432/anomaly_db
+          MLFLOW_ENABLED: "false"
+        run: |
+          python3 scripts/train_vae.py || true
+
+      - name: Train Tier 7 (GraphSAGE Neural Network)
+        env:
+          DATABASE_URL: postgresql://anomaly_user:anomaly_pass@localhost:5432/anomaly_db
+          MLFLOW_ENABLED: "false"
+        run: |
+          python3 scripts/train_graph.py || true
+
+      - name: Train Tier 8 (Temporal TCN)
+        env:
+          DATABASE_URL: postgresql://anomaly_user:anomaly_pass@localhost:5432/anomaly_db
+          MLFLOW_ENABLED: "false"
+        run: |
+          python3 scripts/train_tcn.py || true
+
+      - name: Run MLOps Quality Gate
+        run: |
+          python3 scripts/evaluate_model_gate.py

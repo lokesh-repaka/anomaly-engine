@@ -1,0 +1,179 @@
+schema: '2.0'
+stages:
+  export_data:
+    cmd: python3 scripts/export_training_data.py
+    deps:
+    - path: scripts/export_training_data.py
+      hash: md5
+      md5: eebcd314574719fcf9fd97978fac41d3
+      size: 3107
+    outs:
+    - path: data/raw/anomaly_labels.csv
+      hash: md5
+      md5: 81f6587c321ecbf3a794824c6018da1d
+      size: 1750
+    - path: data/raw/transactions.csv
+      hash: md5
+      md5: 414a50fa58caf353c49931c420dec4fe
+      size: 10255
+  train_feedback:
+    cmd: python3 scripts/train_model.py
+    deps:
+    - path: data/raw/anomaly_labels.csv
+      hash: md5
+      md5: 81f6587c321ecbf3a794824c6018da1d
+      size: 1750
+    - path: src/services/feedback_ml_service.py
+      hash: md5
+      md5: c2118863c59e6a6b989063b1f64e6f85
+      size: 8581
+    params:
+      params.yaml:
+        feedback_model:
+          min_samples: 10
+          rf_n_estimators: 50
+          rf_max_depth: 5
+    outs:
+    - path: artifacts/models/supervised_feedback_v1.joblib
+      hash: md5
+      md5: f0ec88e03eacb15d369eea60d242dca0
+      size: 42245
+  train_gbm:
+    cmd: python3 scripts/train_gbm.py
+    deps:
+    - path: data/raw/anomaly_labels.csv
+      hash: md5
+      md5: 81f6587c321ecbf3a794824c6018da1d
+      size: 1750
+    - path: src/ml/gbm_detector.py
+      hash: md5
+      md5: aae8d706f79ca30a1fab6162af25339c
+      size: 10211
+    - path: src/services/gbm_service.py
+      hash: md5
+      md5: ceb2bda11c30c329d87ad67f827797f3
+      size: 12420
+    params:
+      params.yaml:
+        gbm:
+          variant: xgboost
+          n_estimators: 100
+          max_depth: 4
+          learning_rate: 0.08
+          cv_folds: 5
+          critical_threshold: 0.92
+          high_threshold: 0.8
+          medium_threshold: 0.65
+    outs:
+    - path: artifacts/models/gbm_v1.joblib
+      hash: md5
+      md5: 9fe0c7eae224939ed7fd2ab9956a41db
+      size: 81035
+  train_vae:
+    cmd: python3 scripts/train_vae.py
+    deps:
+    - path: data/raw/transactions.csv
+      hash: md5
+      md5: 414a50fa58caf353c49931c420dec4fe
+      size: 10255
+    - path: src/ml/vae_detector.py
+      hash: md5
+      md5: a473c3828fa7db9beb554d655d2a013d
+      size: 9665
+    - path: src/services/vae_service.py
+      hash: md5
+      md5: 32a17a4cba609dc4d8bfa763be9bcc53
+      size: 9954
+    params:
+      params.yaml:
+        vae:
+          latent_dim: 8
+          epochs: 60
+          learning_rate: 0.001
+          min_samples: 30
+    outs:
+    - path: artifacts/models/vae_v1.pt
+      hash: md5
+      md5: 5c1eba9dedf65db4761dd7ae5de11067
+      size: 14565
+  train_graph:
+    cmd: python3 scripts/train_graph.py
+    deps:
+    - path: data/raw/transactions.csv
+      hash: md5
+      md5: 414a50fa58caf353c49931c420dec4fe
+      size: 10255
+    - path: src/ml/graph_detector.py
+      hash: md5
+      md5: ef2b632a87b434216df41a57c42dab3d
+      size: 10691
+    - path: src/services/graph_service.py
+      hash: md5
+      md5: de607c025c29e3cdd1d8050192ebd507
+      size: 7395
+    params:
+      params.yaml:
+        graph:
+          epochs: 30
+          learning_rate: 0.01
+          lookback_days: 7
+          min_transactions: 50
+          hidden_channels: 32
+    outs:
+    - path: artifacts/models/graph_v1.pt
+      hash: md5
+      md5: b4971df9acb8679a184dd1f7a422f946
+      size: 11093
+  train_tcn:
+    cmd: python3 scripts/train_tcn.py
+    deps:
+    - path: data/raw/transactions.csv
+      hash: md5
+      md5: 414a50fa58caf353c49931c420dec4fe
+      size: 10255
+    - path: src/ml/tcn_detector.py
+      hash: md5
+      md5: 914379b0961d14a8817533e588a3fd5b
+      size: 9449
+    - path: src/services/tcn_service.py
+      hash: md5
+      md5: 2cc1aa77a41a4772bab061d21b4b7eda
+      size: 6385
+    params:
+      params.yaml:
+        tcn:
+          kernel_size: 3
+          epochs: 35
+          seq_len: 10
+          min_accounts: 5
+          learning_rate: 0.002
+          critical_threshold: 0.9
+          high_threshold: 0.75
+    outs:
+    - path: artifacts/models/tcn_v1.pt
+      hash: md5
+      md5: 96444b31b85c3fb67eec4bf18a5d8c66
+      size: 58957
+  evaluate_gate:
+    cmd: python3 scripts/evaluate_model_gate.py
+    deps:
+    - path: artifacts/models/gbm_v1.joblib
+      hash: md5
+      md5: 9fe0c7eae224939ed7fd2ab9956a41db
+      size: 81035
+    - path: artifacts/models/graph_v1.pt
+      hash: md5
+      md5: b4971df9acb8679a184dd1f7a422f946
+      size: 11093
+    - path: artifacts/models/tcn_v1.pt
+      hash: md5
+      md5: 96444b31b85c3fb67eec4bf18a5d8c66
+      size: 58957
+    - path: artifacts/models/vae_v1.pt
+      hash: md5
+      md5: 5c1eba9dedf65db4761dd7ae5de11067
+      size: 14565
+    - path: scripts/evaluate_model_gate.py
+      hash: md5
+      md5: 0a837e0280686bba9f2771fa2a475712
+      size: 2930

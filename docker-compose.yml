@@ -1,0 +1,96 @@
+services:
+  # ── Tier 1: Relational Data Store ──
+  postgres:
+    image: postgres:16-alpine
+    container_name: anomaly_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: anomaly_user
+      POSTGRES_PASSWORD: anomaly_pass
+      POSTGRES_DB: anomaly_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anomaly_user -d anomaly_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - anomaly_network
+
+  # ── Tier 2: Distributed Cache & Rate Limiting ──
+  redis:
+    image: redis:7-alpine
+    container_name: anomaly_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - anomaly_network
+
+  # ── Tier 3: FastAPI Detection Engine & Ingestion API ──
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: anomaly_backend
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      PORT: 8000
+      DEBUG: "true"
+      DATABASE_URL: postgresql+psycopg2://anomaly_user:anomaly_pass@postgres:5432/anomaly_db
+      REDIS_ENABLED: "true"
+      REDIS_URL: redis://redis:6379/0
+      API_AUTH_ENABLED: "false"
+      RATE_LIMIT_ENABLED: "true"
+      ML_DETECTION_ENABLED: "true"
+      ML_MODEL_PATH: artifacts/models/isolation_forest_v1.joblib
+      JEV_ENGINE_TYPE: mock
+    volumes:
+      - ./models:/app/models
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - anomaly_network
+
+  # ── Tier 4: Nginx Production Dashboard & Reverse Proxy ──
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: anomaly_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - anomaly_network
+
+networks:
+  anomaly_network:
+    name: anomaly_network
+    driver: bridge
+
+volumes:
+  postgres_data:
+    name: anomaly_postgres_data
+  redis_data:
+    name: anomaly_redis_data

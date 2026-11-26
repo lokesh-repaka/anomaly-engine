@@ -1,0 +1,33 @@
+# ─── TensorZero LLM Gateway Configuration ──────────────────────────────
+# ANOMOLY Tier 3 Explainability & Triage Engine
+# Routing: Groq (Primary high-speed LPU) -> Google Gemini (Automatic Fallback)
+
+[models.anomaly_explainer]
+routing = ["groq", "google"]
+
+[models.anomaly_explainer.providers.groq]
+type = "groq"
+model_name = "openai/gpt-oss-120b"
+
+[models.anomaly_explainer.providers.google]
+type = "google_ai_studio_gemini"
+model_name = "gemini-3.1-flash-lite"
+
+# Direct Google Gemini model
+[models.gemini_direct]
+routing = ["google"]
+
+[models.gemini_direct.providers.google]
+type = "google_ai_studio_gemini"
+model_name = "gemini-3.1-flash-lite"
+
+[functions.explain_anomaly]
+type = "chat"
+
+[functions.explain_anomaly.variants.default]
+type = "chat_completion"
+model = "anomaly_explainer"
+
+[functions.explain_anomaly.variants.gemini_only]
+type = "chat_completion"
+model = "gemini_direct"

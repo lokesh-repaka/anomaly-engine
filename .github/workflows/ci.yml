@@ -1,0 +1,166 @@
+name: Continuous Integration & Quality Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── Job 1: Backend Static Analysis, Typing & Automated Tests ──
+  backend-ci:
+    name: Backend Lint, Typecheck & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: anomaly_user
+          POSTGRES_PASSWORD: anomaly_pass
+          POSTGRES_DB: anomaly_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install uv Package Manager
+        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+
+      - name: Cache uv Virtualenv
+        uses: actions/cache@v4
+        with:
+          path: /root/.cache/uv
+          key: ${{ runner.os }}-uv-${{ hashFiles('pyproject.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-uv-
+
+      - name: Install Dependencies
+        run: |
+          uv venv /tmp/venv
+          echo "VIRTUAL_ENV=/tmp/venv" >> $GITHUB_ENV
+          echo "PATH=/tmp/venv/bin:$PATH" >> $GITHUB_ENV
+          uv pip install --system -e ".[dev]"
+
+      - name: Lint Code Quality (Ruff)
+        run: ruff check src/ tests/
+
+      - name: Check Code Formatting (Ruff Format)
+        run: ruff format --check src/ tests/
+
+      - name: Static Type Checking (Mypy)
+        run: mypy src/
+
+      - name: Run Alembic Database Migrations
+        env:
+          DATABASE_URL: postgresql+psycopg2://anomaly_user:anomaly_pass@localhost:5432/anomaly_db
+        run: alembic upgrade head
+
+      - name: Execute Automated Test Suite with Coverage
+        env:
+          DATABASE_URL: postgresql+psycopg2://anomaly_user:anomaly_pass@localhost:5432/anomaly_db
+          REDIS_URL: redis://localhost:6379/0
+          REDIS_ENABLED: "true"
+        run: |
+          pytest -v --cov=src --cov-report=term-missing --cov-report=xml
+
+      - name: Upload Test Coverage Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage-report
+          path: coverage.xml
+          if-no-files-found: ignore
+
+  # ── Job 2: Frontend Type Checking & Production Build ──
+  frontend-ci:
+    name: Frontend Typecheck & Production Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Frontend Dependencies
+        run: npm ci
+
+      - name: Verify TypeScript & Build Bundle
+        run: npm run build
+
+      - name: Upload Frontend Production Bundle Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist-bundle
+          path: frontend/dist/
+          retention-days: 7
+
+  # ── Job 3: Docker Multi-Stage Container Build Verification (NFR-702) ──
+  docker-ci:
+    name: Docker Image Build Verification
+    runs-on: ubuntu-latest
+    needs: [backend-ci, frontend-ci]
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: actions/setup-buildx-action@v3
+
+      - name: Validate Docker Compose Configuration Syntax
+        run: docker compose config
+
+      - name: Build Backend Production Container
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: anomaly-backend:ci-test
+
+      - name: Build Frontend Production Container
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: false
+          tags: anomaly-frontend:ci-test

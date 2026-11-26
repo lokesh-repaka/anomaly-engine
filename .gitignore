@@ -1,0 +1,129 @@
+# ─────────────────────────────────────────────────────────────
+# Documentation & Markdown Files (Exclude all except root README.md)
+# ─────────────────────────────────────────────────────────────
+*.md
+!README.md
+docs/
+
+# ─────────────────────────────────────────────────────────────
+# Data & Datasets (Tracked via DVC / Not committed to Git)
+# ─────────────────────────────────────────────────────────────
+data/
+*.csv
+*.tsv
+*.parquet
+*.jsonl
+
+# ─────────────────────────────────────────────────────────────
+# Machine Learning Weights & Large Model Artifacts
+# ─────────────────────────────────────────────────────────────
+models/
+artifacts/models/
+artifacts/reports/
+metrics/*.json
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.joblib
+*.pkl
+*.onnx
+
+# ─────────────────────────────────────────────────────────────
+# MLOps & Experiment Tracking Stores
+# ─────────────────────────────────────────────────────────────
+mlruns/
+mlflow/mlruns/
+.mlflow/
+*.sqlite
+*.db
+
+# ─────────────────────────────────────────────────────────────
+# DVC Internal Caches (Data Version Control)
+# ─────────────────────────────────────────────────────────────
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+
+# ─────────────────────────────────────────────────────────────
+# Frontend & Node Build Artifacts
+# ─────────────────────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+dist/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ─────────────────────────────────────────────────────────────
+# Environment Variables & Secrets
+# ─────────────────────────────────────────────────────────────
+.env
+.env.*
+.env.local
+!.env.example
+
+# ─────────────────────────────────────────────────────────────
+# Python & Virtual Environments
+# ─────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+env/
+venv/
+ENV/
+
+# ─────────────────────────────────────────────────────────────
+# Testing, Linting & Coverage
+# ─────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage*
+htmlcov/
+coverage.xml
+*.cover
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.benchmarks/
+.deepeval/
+
+# ─────────────────────────────────────────────────────────────
+# Operating System & IDE Artifacts
+# ─────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.log
