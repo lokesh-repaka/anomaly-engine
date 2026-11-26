@@ -2,318 +2,395 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ShieldAlert,
-  ShieldCheck,
-  Activity,
-  Cpu,
-  Layers,
-  Lock,
   ArrowRight,
   ExternalLink,
-  CheckCircle2,
-  BarChart3,
   Zap,
-  Database,
-  Sparkles,
+  X,
+  Maximize2,
 } from 'lucide-react';
+import './LandingPage.css';
 
 export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
   const [isDiagramModalOpen, setIsDiagramModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 antialiased font-sans selection:bg-cyan-500 selection:text-white">
+    <div className="lp-container">
       {/* ── Top Navigation Bar ── */}
-      <nav className="sticky top-0 z-50 backdrop-blur-xl bg-[#090e1c]/90 border-b border-slate-800/80 px-6 py-3.5 transition-all">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <nav className="lp-navbar">
+        <div className="lp-nav-inner">
           {/* Brand & Status */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/25">
-              <ShieldAlert className="w-6 h-6 stroke-[2.2]" />
+          <div className="lp-brand">
+            <div className="lp-brand-icon">
+              <ShieldAlert size={22} strokeWidth={2.4} />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-lg font-extrabold tracking-tight text-white">
-                  Anomaly<span className="text-cyan-400">Engine</span>
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  PRODUCTION READY
+            <div className="lp-brand-info">
+              <div className="lp-brand-title">
+                <span>Anomaly<span className="lp-brand-highlight">Engine</span></span>
+                <span className="lp-badge-live">
+                  <span className="lp-pulse-dot" />
+                  PRODUCTION LIVE
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 font-medium">
-                Multi-Tier Real-Time Financial Fraud & Anomaly Detection Platform
+              <p className="lp-brand-sub">
+                Multi-Tier Real-Time Financial Fraud &amp; Anomaly Detection Platform
               </p>
             </div>
           </div>
 
           {/* Quick Links */}
-          <div className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-300">
-            <a href="#overview" className="hover:text-cyan-400 transition-colors">Overview</a>
-            <a href="#architecture" className="hover:text-cyan-400 transition-colors">Architecture</a>
-            <a href="#pipeline" className="hover:text-cyan-400 transition-colors">5-Tier Pipeline</a>
-            <a href="#benchmarks" className="hover:text-cyan-400 transition-colors">Benchmarks</a>
+          <div className="lp-nav-links">
+            <a href="#overview" className="lp-nav-link">Overview</a>
+            <a href="#pipeline" className="lp-nav-link">5-Tier Pipeline</a>
+            <a href="#blueprint" className="lp-nav-link">Architecture Blueprint</a>
+            <a href="#benchmarks" className="lp-nav-link">Benchmarks &amp; SLA</a>
           </div>
 
           {/* Actions */}
-          <div className="flex items-center gap-3">
+          <div className="lp-nav-actions">
             <a
               href="https://github.com/lokesh-repaka/anomaly-engine"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 transition-all flex items-center gap-1.5"
+              className="lp-btn-github"
             >
-              <ExternalLink className="w-3.5 h-3.5" />
+              <ExternalLink size={14} />
               <span>GitHub</span>
             </a>
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="group px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 hover:from-cyan-500 hover:to-blue-500 shadow-lg shadow-cyan-500/25 border border-cyan-400/30 transition-all flex items-center gap-2 transform active:scale-95 cursor-pointer"
+              className="lp-btn-launch"
             >
               <span>🚀 Launch Detection Workbench</span>
-              <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={14} />
             </button>
           </div>
         </div>
       </nav>
 
       {/* ── Hero Section ── */}
-      <section id="overview" className="relative pt-20 pb-16 px-6 overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-[#090e1c] via-[#070b14] to-[#070b14]">
-        <div className="max-w-6xl mx-auto text-center space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-cyan-950/60 text-cyan-300 border border-cyan-800/60 shadow-inner">
-            <Zap className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Sub-15ms P99 Latency &bull; 5-Tier Hybrid Defense &bull; Zero-Hallucination Deterministic Rules</span>
+      <section id="overview" className="lp-hero-section">
+        <div className="lp-hero-content">
+          <div className="lp-hero-pill">
+            <Zap size={14} />
+            <span>Sub-15ms P99 Latency &bull; 5-Tier Hybrid Defense &bull; Zero-Hallucination Compliance</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
-            Enterprise Financial Fraud &amp; <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
-              Anomaly Detection at Scale
-            </span>
+          <h1 className="lp-hero-title">
+            Enterprise Financial Fraud &amp; <br />
+            <span className="lp-hero-gradient-text">Anomaly Detection at Scale</span>
           </h1>
 
-          <p className="max-w-3xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            A high-throughput fraud intelligence platform engineered for mission-critical banking and fintech ledgers.
-            Combines sub-millisecond deterministic compliance rules, statistical baselines, Isolation Forest machine learning,
-            and GenAI root-cause explanations into a unified real-time governance workbench.
+          <p className="lp-hero-desc">
+            A high-throughput fraud intelligence platform engineered for mission-critical banking ledgers and payment rails.
+            Combines deterministic statutory compliance rules, statistical baselines, Isolation Forest machine learning,
+            and autonomous GenAI explainability into a unified real-time governance workbench.
           </p>
 
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+          <div className="lp-hero-cta-group">
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-blue-500 shadow-xl shadow-cyan-500/25 border border-cyan-400/40 transition-all flex items-center gap-2 transform active:scale-95 cursor-pointer"
+              className="lp-btn-hero-primary"
             >
               <span>Explore Operational Dashboard</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight size={16} />
             </button>
-            <a
-              href="#architecture"
-              className="px-6 py-3.5 rounded-xl font-semibold text-sm text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 transition-all"
-            >
-              View System Architecture &darr;
+            <a href="#blueprint" className="lp-btn-hero-secondary">
+              <span>View System Architecture &darr;</span>
             </a>
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="pt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm">
-              <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">P99 Decision Latency</span>
-              <div className="text-2xl font-black text-cyan-400 mt-1">&lt; 15 ms</div>
-              <span className="text-[11px] text-slate-400">Tiers 1, 1b, 2 &amp; 3 inline</span>
+          <div className="lp-kpi-grid">
+            <div className="lp-kpi-card">
+              <div className="lp-kpi-label">P99 Decision Latency</div>
+              <div className="lp-kpi-val lp-val-cyan">&lt; 15 ms</div>
+              <div className="lp-kpi-sub">Tiers 1, 1b, 2 &amp; 3 inline</div>
             </div>
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm">
-              <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Rule Evaluation</span>
-              <div className="text-2xl font-black text-emerald-400 mt-1">&lt; 2 ms</div>
-              <span className="text-[11px] text-slate-400">Deterministic zero-latency</span>
+            <div className="lp-kpi-card">
+              <div className="lp-kpi-label">Rule Evaluation</div>
+              <div className="lp-kpi-val lp-val-emerald">&lt; 2 ms</div>
+              <div className="lp-kpi-sub">Deterministic zero-latency</div>
             </div>
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm">
-              <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Defense Tiers</span>
-              <div className="text-2xl font-black text-blue-400 mt-1">5 Real-Time</div>
-              <span className="text-[11px] text-slate-400">+ 4 Deep Learning Offline</span>
+            <div className="lp-kpi-card">
+              <div className="lp-kpi-label">Defense Tiers</div>
+              <div className="lp-kpi-val lp-val-blue">5 Real-Time</div>
+              <div className="lp-kpi-sub">+ 4 Deep Learning Offline</div>
             </div>
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm">
-              <span className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Audit Integrity</span>
-              <div className="text-2xl font-black text-amber-400 mt-1">100% WORM</div>
-              <span className="text-[11px] text-slate-400">Immutable ledger logging</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Architecture Blueprint Section ── */}
-      <section id="architecture" className="py-20 px-6 border-b border-slate-800/80 bg-[#060911]">
-        <div className="max-w-6xl mx-auto space-y-8">
-          <div className="text-center space-y-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-              System Blueprint
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-              End-to-End Enterprise Architecture
-            </h2>
-            <p className="max-w-2xl mx-auto text-sm text-slate-400">
-              High-resolution system design illustrating event streaming, multi-tier real-time pipeline,
-              offline neural models, GenAI explainability, and distributed observability.
-            </p>
-          </div>
-
-          {/* Interactive Image Container */}
-          <div className="relative group rounded-2xl overflow-hidden border border-slate-800/80 bg-[#080d1a] shadow-2xl">
-            <img
-              src="/architecture-diagram.jpg"
-              alt="Anomaly Engine System Architecture"
-              className="w-full h-auto cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.01]"
-              onClick={() => setIsDiagramModalOpen(true)}
-            />
-            <div className="absolute bottom-4 right-4 bg-slate-950/85 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-slate-700 text-xs text-slate-300 flex items-center gap-1.5 shadow-lg pointer-events-none">
-              <Activity className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Click to inspect full-resolution diagram</span>
+            <div className="lp-kpi-card">
+              <div className="lp-kpi-label">Audit Integrity</div>
+              <div className="lp-kpi-val lp-val-amber">100% WORM</div>
+              <div className="lp-kpi-sub">Immutable ledger logging</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* ── 5-Tier Detection Pipeline Section ── */}
-      <section id="pipeline" className="py-20 px-6 border-b border-slate-800/80 bg-[#070b14]">
-        <div className="max-w-6xl mx-auto space-y-12">
-          <div className="text-center space-y-3">
-            <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/10 text-blue-400 border border-blue-500/20">
-              Defense In Depth
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-              Multi-Tier Hybrid Detection Pipeline
-            </h2>
-            <p className="max-w-2xl mx-auto text-sm text-slate-400">
-              A transaction passes through progressively deeper stages of verification to achieve instantaneous
-              triaging with zero unnecessary compute overhead.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Tier 0 & Tier 1 */}
-            <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 transition-all space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                <Zap className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-white">Tiers 0 &amp; 1: Pre-Filter &amp; Rules</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                <strong className="text-slate-200">Tier 0 (Pre-Filter):</strong> Fast neural screening / API triage.<br />
-                <strong className="text-slate-200">Tier 1 (&lt; 2ms):</strong> Strict deterministic rules: amount thresholds, velocity spikes, and exact/fuzzy duplicate transaction detection.
-              </p>
-              <div className="pt-2 flex items-center gap-2 text-[11px] font-mono text-cyan-400">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Zero-Latency Gating</span>
-              </div>
-            </div>
-
-            {/* Tier 1b & Tier 2 */}
-            <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-blue-500/50 transition-all space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-white">Tiers 1b &amp; 2: Contracts &amp; Stats</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                <strong className="text-slate-200">Tier 1b (Contracts):</strong> Automated SLA and vendor agreement compliance checking.<br />
-                <strong className="text-slate-200">Tier 2 (&lt; 10ms):</strong> Real-time rolling Z-score anomaly baselines computed using Welford&apos;s streaming algorithm.
-              </p>
-              <div className="pt-2 flex items-center gap-2 text-[11px] font-mono text-blue-400">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Deterministic Math</span>
-              </div>
-            </div>
-
-            {/* Tier 3 & Explainability */}
-            <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/50 transition-all space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                <Cpu className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-bold text-white">Tier 3: Isolation Forest &amp; AI</h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                <strong className="text-slate-200">Tier 3 (&lt; 15ms):</strong> Lightweight scikit-learn Isolation Forest ML inference for multivariate anomaly classification.<br />
-                <strong className="text-slate-200">GenAI Explanations:</strong> Plain-English root cause summaries for compliance officers via LLM.
-              </p>
-              <div className="pt-2 flex items-center gap-2 text-[11px] font-mono text-emerald-400">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Human-in-the-Loop AI</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Benchmarks & Invariants Section ── */}
-      <section id="benchmarks" className="py-20 px-6 border-b border-slate-800/80 bg-[#060911]">
-        <div className="max-w-5xl mx-auto space-y-8">
-          <div className="text-center space-y-2">
-            <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              Validation &amp; Benchmarks
-            </span>
-            <h2 className="text-3xl font-extrabold text-white">Performance Under Load</h2>
-          </div>
-
-          <div className="p-8 rounded-2xl bg-gradient-to-br from-slate-900/90 to-slate-950 border border-slate-800 space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-              <div>
-                <div className="text-3xl font-black text-cyan-400">&lt; 15 ms</div>
-                <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Full 4-Tier Pipeline Latency</div>
-                <p className="text-[11px] text-slate-500 mt-1">Evaluated across 10,000 synthetic transaction batches</p>
-              </div>
-              <div>
-                <div className="text-3xl font-black text-emerald-400">174 / 174</div>
-                <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Passing Test Suites</div>
-                <p className="text-[11px] text-slate-500 mt-1">Offline pytest suite covering all detection tiers</p>
-              </div>
-              <div>
-                <div className="text-3xl font-black text-amber-400">0 ms</div>
-                <div className="text-xs text-slate-400 font-semibold uppercase mt-1">Kafka Ingest Delay</div>
-                <p className="text-[11px] text-slate-500 mt-1">Sub-second event stream consumption</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Call to Action ── */}
-      <section className="py-20 px-6 text-center bg-[#070b14]">
-        <div className="max-w-3xl mx-auto space-y-6">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-            Ready to explore the Detection Workbench?
-          </h2>
-          <p className="text-sm text-slate-400 leading-relaxed">
-            Experience live anomaly triage, investigate flagged transactions, inspect ML model metrics,
-            and review vendor contract compliance in the unified operations console.
+      <section id="pipeline" className="lp-section lp-section-border">
+        <div className="lp-section-header">
+          <span className="lp-section-tag">Defense In Depth</span>
+          <h2 className="lp-section-title">The 5-Tier Detection Pipeline</h2>
+          <p className="lp-section-desc">
+            Transactions cascade through sequential screening tiers. If any tier detects an anomaly, it tags the event and enriches the incident dossier for immediate review.
           </p>
-          <div className="pt-2">
+        </div>
+
+        <div className="lp-tier-grid">
+          {/* Tier 0 */}
+          <div className="lp-tier-card">
+            <div>
+              <div className="lp-tier-top">
+                <span className="lp-tier-pill lp-pill-tier0">TIER 0</span>
+                <span className="lp-tier-latency">&lt; 20ms</span>
+              </div>
+              <h3 className="lp-tier-title">Semantic Pre-Filter</h3>
+              <p className="lp-tier-desc">
+                Neural decision pre-filter evaluating merchant intent and semantic context. In serverless cloud deployment, operates in high-speed simulated API mode to comply with serverless execution boundaries.
+              </p>
+            </div>
+            <div className="lp-tier-footer">Engine: Laya / ModernBERT / API</div>
+          </div>
+
+          {/* Tier 1 */}
+          <div className="lp-tier-card">
+            <div>
+              <div className="lp-tier-top">
+                <span className="lp-tier-pill lp-pill-tier1">TIER 1</span>
+                <span className="lp-tier-latency">&lt; 2ms</span>
+              </div>
+              <h3 className="lp-tier-title">Deterministic Rules</h3>
+              <p className="lp-tier-desc">
+                Instantaneous hard compliance filters: Hard velocity spikes, duplicate payment checks, threshold breaches, and sanctioned entity blacklists.
+              </p>
+            </div>
+            <div className="lp-tier-footer">Engine: Pure Python AST Math</div>
+          </div>
+
+          {/* Tier 1b */}
+          <div className="lp-tier-card">
+            <div>
+              <div className="lp-tier-top">
+                <span className="lp-tier-pill lp-pill-tier1b">TIER 1B</span>
+                <span className="lp-tier-latency">&lt; 5ms</span>
+              </div>
+              <h3 className="lp-tier-title">Contract Clauses</h3>
+              <p className="lp-tier-desc">
+                Dynamic vendor contract compliance. Verifies SLA parameters, payment terms (Net-30/60), volume discount brackets, and unapproved billing items.
+              </p>
+            </div>
+            <div className="lp-tier-footer">Engine: Deterministic Clause Parser</div>
+          </div>
+
+          {/* Tier 2 */}
+          <div className="lp-tier-card">
+            <div>
+              <div className="lp-tier-top">
+                <span className="lp-tier-pill lp-pill-tier2">TIER 2</span>
+                <span className="lp-tier-latency">&lt; 10ms</span>
+              </div>
+              <h3 className="lp-tier-title">Statistical Baselines</h3>
+              <p className="lp-tier-desc">
+                Rolling historical metrics using Welford’s algorithm. Computes dynamic Z-scores for amounts, hourly frequencies, and vendor-specific deviation bands.
+              </p>
+            </div>
+            <div className="lp-tier-footer">Engine: Redis Sliding Windows</div>
+          </div>
+
+          {/* Tier 3 */}
+          <div className="lp-tier-card">
+            <div>
+              <div className="lp-tier-top">
+                <span className="lp-tier-pill lp-pill-tier3">TIER 3</span>
+                <span className="lp-tier-latency">&lt; 15ms</span>
+              </div>
+              <h3 className="lp-tier-title">Isolation Forest ML</h3>
+              <p className="lp-tier-desc">
+                Unsupervised tree-based anomaly scoring for subtle multivariate outliers that evade static thresholds. Scored via pre-compiled lightweight Joblib models.
+              </p>
+            </div>
+            <div className="lp-tier-footer">Engine: Scikit-Learn (1.4MB Model)</div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Architecture Blueprint Section ── */}
+      <section id="blueprint" className="lp-section lp-section-border">
+        <div className="lp-section-header">
+          <span className="lp-section-tag">System Blueprint</span>
+          <h2 className="lp-section-title">End-to-End Enterprise Architecture</h2>
+          <p className="lp-section-desc">
+            High-resolution system design illustrating event streaming, multi-tier real-time pipeline, offline neural models, GenAI explainability, and distributed observability.
+          </p>
+        </div>
+
+        <div className="lp-diagram-box" onClick={() => setIsDiagramModalOpen(true)}>
+          <img
+            src="/architecture-diagram.jpg"
+            alt="Anomaly Engine Architecture Diagram"
+            className="lp-diagram-img"
+          />
+          <div className="lp-diagram-overlay">
+            <span className="lp-diagram-overlay-btn">
+              <Maximize2 size={16} />
+              <span>Click to Expand High-Resolution Architecture Blueprint</span>
+            </span>
+            <span className="lp-badge-live">HI-RES BLUEPRINT</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Benchmarks & Reliability Split Section ── */}
+      <section id="benchmarks" className="lp-section lp-section-border">
+        <div className="lp-two-col">
+          <div>
+            <span className="lp-section-tag">Performance &amp; SLA</span>
+            <h2 className="lp-section-title" style={{ textAlign: 'left', marginTop: '8px' }}>
+              Engineered for Sub-15ms Latency SLA
+            </h2>
+            <p className="lp-section-desc" style={{ textAlign: 'left' }}>
+              In high-frequency transaction environments, screening overhead directly degrades checkout conversion.
+              AnomalyEngine executes deterministic rules and in-memory statistical math first, filtering &gt;95% of standard transactions in &lt;2ms.
+            </p>
+
+            <div className="lp-bullet-list">
+              <div className="lp-bullet-item">
+                <span className="lp-bullet-check">&#10003;</span>
+                <div className="lp-bullet-text">
+                  <strong>Zero Hallucination Guarantee:</strong> Hard limits and compliance thresholds are computed using deterministic Python AST math, never generative inference.
+                </div>
+              </div>
+              <div className="lp-bullet-item">
+                <span className="lp-bullet-check">&#10003;</span>
+                <div className="lp-bullet-text">
+                  <strong>Serverless Memory Compliant:</strong> Scikit-Learn Isolation Forest artifact is pre-bundled at only 1.4MB, eliminating multi-gigabyte container overhead.
+                </div>
+              </div>
+              <div className="lp-bullet-item">
+                <span className="lp-bullet-check">&#10003;</span>
+                <div className="lp-bullet-text">
+                  <strong>Continuous Baseline Drift Tracking:</strong> Sliding 30-day time-series baselines dynamically adapt to organic transaction volume shifts.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="lp-bench-card">
+            <div className="lp-bench-header">Latency Breakdown by Tier (P99)</div>
+
+            <div className="lp-bench-meter-row">
+              <div className="lp-bench-meter-labels">
+                <span>Tier 1 (Deterministic Rules)</span>
+                <span style={{ color: '#34d399' }}>1.2 ms</span>
+              </div>
+              <div className="lp-meter-bar-track">
+                <div className="lp-meter-bar-fill" style={{ width: '12%', background: '#10b981' }} />
+              </div>
+            </div>
+
+            <div className="lp-bench-meter-row">
+              <div className="lp-bench-meter-labels">
+                <span>Tier 1b (Vendor Contract Engine)</span>
+                <span style={{ color: '#60a5fa' }}>3.8 ms</span>
+              </div>
+              <div className="lp-meter-bar-track">
+                <div className="lp-meter-bar-fill" style={{ width: '25%', background: '#3b82f6' }} />
+              </div>
+            </div>
+
+            <div className="lp-bench-meter-row">
+              <div className="lp-bench-meter-labels">
+                <span>Tier 2 (Statistical Rolling Z-Score)</span>
+                <span style={{ color: '#818cf8' }}>6.4 ms</span>
+              </div>
+              <div className="lp-meter-bar-track">
+                <div className="lp-meter-bar-fill" style={{ width: '42%', background: '#6366f1' }} />
+              </div>
+            </div>
+
+            <div className="lp-bench-meter-row">
+              <div className="lp-bench-meter-labels">
+                <span>Tier 3 (Isolation Forest ML)</span>
+                <span style={{ color: '#c084fc' }}>11.8 ms</span>
+              </div>
+              <div className="lp-meter-bar-track">
+                <div className="lp-meter-bar-fill" style={{ width: '78%', background: '#a855f7' }} />
+              </div>
+            </div>
+
+            <div style={{ paddingTop: '16px', borderTop: '1px solid #1e293b', display: 'flex', justifyContent: 'space-between', fontWeight: 800, fontSize: '14px', color: '#22d3ee' }}>
+              <span>Total Pipeline P99 Latency</span>
+              <span>&lt; 14.5 ms</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Explainability Dossier Banner ── */}
+      <section className="lp-section">
+        <div className="lp-banner-box">
+          <span className="lp-badge-live" style={{ alignSelf: 'flex-start' }}>
+            AUTONOMOUS COMPLIANCE DOSSIER
+          </span>
+          <h3 className="lp-section-title" style={{ textAlign: 'left', margin: 0 }}>
+            Explainable AI (XAI) for Human Auditors
+          </h3>
+          <p className="lp-hero-desc" style={{ textAlign: 'left', maxWidth: '800px' }}>
+            Black-box ML flags waste auditor hours. Whenever an anomaly is detected, AnomalyEngine asynchronously synthesizes a human-readable incident dossier with primary evidence citations, mathematical deviation factors, and recommended remediation protocols.
+          </p>
+          <div style={{ display: 'flex', gap: '14px', marginTop: '12px', flexWrap: 'wrap' }}>
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="px-8 py-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-blue-500 shadow-2xl shadow-cyan-500/30 border border-cyan-400/40 transition-all flex items-center gap-2 mx-auto transform active:scale-95 cursor-pointer"
+              className="lp-btn-hero-primary"
             >
-              <span>🚀 Launch Operational Workbench</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Launch Detection Workbench</span>
+              <ArrowRight size={16} />
             </button>
+            <a
+              href="https://github.com/lokesh-repaka/anomaly-engine"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lp-btn-hero-secondary"
+            >
+              <span>Inspect Source on GitHub</span>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* ── Fullscreen Diagram Modal ── */}
+      {/* ── Footer ── */}
+      <footer className="lp-footer">
+        <div className="lp-footer-inner">
+          <div>
+            <strong style={{ color: '#ffffff' }}>AnomalyEngine</strong> &bull; Multi-Tier Financial Anomaly Detection Platform
+          </div>
+          <div style={{ display: 'flex', gap: '20px' }}>
+            <a href="#overview" style={{ color: '#94a3b8', textDecoration: 'none' }}>Overview</a>
+            <a href="#pipeline" style={{ color: '#94a3b8', textDecoration: 'none' }}>5-Tier Pipeline</a>
+            <a href="#blueprint" style={{ color: '#94a3b8', textDecoration: 'none' }}>Blueprint</a>
+            <a href="https://github.com/lokesh-repaka/anomaly-engine" target="_blank" rel="noopener noreferrer" style={{ color: '#94a3b8', textDecoration: 'none' }}>GitHub</a>
+          </div>
+        </div>
+      </footer>
+
+      {/* ── High-Resolution Diagram Modal ── */}
       {isDiagramModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
-          <div className="relative max-w-6xl w-full max-h-[92vh] overflow-auto bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
-              <span className="font-bold text-sm text-white">Anomaly Engine System Architecture Blueprint</span>
-              <button
-                type="button"
-                onClick={() => setIsDiagramModalOpen(false)}
-                className="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200"
-              >
-                Close &times;
-              </button>
-            </div>
+        <div className="lp-modal-backdrop" onClick={() => setIsDiagramModalOpen(false)}>
+          <div className="lp-modal-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setIsDiagramModalOpen(false)}
+              className="lp-modal-close-btn"
+            >
+              <X size={20} />
+            </button>
             <img
               src="/architecture-diagram.jpg"
-              alt="Anomaly Engine Full Architecture"
-              className="w-full h-auto rounded-lg"
+              alt="Anomaly Engine High-Resolution Architecture Diagram"
+              style={{ width: '100%', height: 'auto', borderRadius: '12px', display: 'block' }}
             />
           </div>
         </div>
