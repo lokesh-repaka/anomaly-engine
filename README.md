@@ -7,7 +7,7 @@
     <em>Sub-15ms real-time transaction screening pairing deterministic compliance rules, vendor contract clause validation, rolling statistical baselines, Isolation Forest machine learning, and autonomous GenAI explainability.</em>
   </p>
   <p align="center">
-    <a href="https://anomaly-engine-lokesh.vercel.app"><img src="https://img.shields.io/badge/Vercel-Live%20Production-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel Live" /></a>
+    <a href="https://anomaly-engine-two.vercel.app"><img src="https://img.shields.io/badge/Vercel-Live%20Production-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel Live" /></a>
     <img src="https://img.shields.io/badge/Latency%20P99-%3C%2015ms-00C7B7?style=for-the-badge&logo=speedtest&logoColor=white" alt="Sub-15ms P99" />
     <img src="https://img.shields.io/badge/Python-3.12%20%7C%20FastAPI-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python FastAPI" />
     <img src="https://img.shields.io/badge/Frontend-React%2018%20%7C%20Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 18" />
